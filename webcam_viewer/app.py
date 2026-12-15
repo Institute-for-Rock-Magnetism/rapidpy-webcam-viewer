@@ -1358,6 +1358,10 @@ def main() -> None:
     win = WebcamWindow()
     set_app_icon(win, _ICON_NAME, assets_dir)
     win.show()
+    from rapidpy_common.updates import start_module_updates
+    from . import __version__
+
+    start_module_updates(win, "webcam_viewer", "RapidPy Webcam Viewer", __version__)
     sys.exit(app.exec())
 
 
